@@ -50,7 +50,7 @@ KEYWORDS = ["floods", "flood events", "flash floods", "disasters", "natural haza
 PROVIDERS = [
     {"name": "Google Research (Groundsource team: Mayo, Zlydenko et al.)",
      "description": "Extracts the flood events from news articles with Gemini, maps them to "
-                    "Google Maps polygons, and publishes the dataset on Zenodo under CC BY 4.0.",
+                    "place polygons from Google's WebRef index or the Google Maps Geocoding API, and publishes the dataset on Zenodo under CC BY 4.0.",
      "roles": ["producer", "licensor"],
      "url": gs.BLOG_URL},
     {"name": "Portolan Mirrors",
