@@ -3,7 +3,7 @@
   "name": "Groundsource flood events by kind of place",
   "metadata": {
     "portolan:collection": "flood-events",
-    "description": "Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7: the event-density overview (see the README)."
+    "description": "Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7: the event-density overview."
   },
   "sources": {
     "flood-events": {

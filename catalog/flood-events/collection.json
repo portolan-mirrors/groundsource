@@ -112,35 +112,35 @@
       "href": "./styles/by-year.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Flood events by start year",
-      "description": "Year the flood started (`start_year`, from `flood_start_date`), from pale for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen into the past because older years hold few events: 2000 to 2009, 2010 to 2014, 2015 to 2017, 2018 to 2019, 2020 to 2021, 2022 to 2023, 2024, 2025, 2026. Below zoom 7: the event-density overview (see the README).",
+      "description": "Year the flood started (`start_year`, from `flood_start_date`), from pale for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen into the past because older years hold few events: 2000 to 2009, 2010 to 2014, 2015 to 2017, 2018 to 2019, 2020 to 2021, 2022 to 2023, 2024, 2025, 2026. Below zoom 7: the event-density overview.",
       "roles": [
         "style",
         "default"
       ],
-      "file:size": 2190,
-      "file:checksum": "1220f1bfda5f9824f46f9f0c55bb5077258e850e9c645c4b6349b5e570801cef2bfe"
+      "file:size": 2173,
+      "file:checksum": "122030882133841ccfe8684e7c2ef002b22c3d82defdffeccf50ec946cab58f5af04"
     },
     "style-location-type": {
       "href": "./styles/location-type.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Flood events by kind of place",
-      "description": "Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7: the event-density overview (see the README).",
+      "description": "Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7: the event-density overview.",
       "roles": [
         "style"
       ],
-      "file:size": 2576,
-      "file:checksum": "122034a21b888c0ab08274c1849b281d7334bff138a8e93ce06da1ab2fd8febb080f"
+      "file:size": 2559,
+      "file:checksum": "12208898110cb2f6e1a1c6eb0501f767079421ee640c5786cfb5fa52c9a00fe7398f"
     },
     "style-duration": {
       "href": "./styles/duration.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Flood events by reported duration",
-      "description": "Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7: the event-density overview (see the README).",
+      "description": "Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7: the event-density overview.",
       "roles": [
         "style"
       ],
-      "file:size": 1931,
-      "file:checksum": "122045549309efba69935d5fe65f9c5ce9fce8aaa6b5e30be659d4f2eb0940406b9f"
+      "file:size": 1914,
+      "file:checksum": "122074779002214936f44558a272fa4ce195fdaec19b5e236fe8e002df4c16c5c363"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

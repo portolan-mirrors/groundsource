@@ -93,9 +93,9 @@ filter that reads only the matching row groups, and events in a date window.
 
 | Style | What it shows |
 |---|---|
-| Flood events by start year (default) | Year the flood started (`start_year`, from `flood_start_date`), from pale for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen into the past because older years hold few events: 2000 to 2009, 2010 to 2014, 2015 to 2017, 2018 to 2019, 2020 to 2021, 2022 to 2023, 2024, 2025, 2026. Below zoom 7: the event-density overview (see the README). |
-| Flood events by kind of place | Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7: the event-density overview (see the README). |
-| Flood events by reported duration | Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7: the event-density overview (see the README). |
+| Flood events by start year (default) | Year the flood started (`start_year`, from `flood_start_date`), from pale for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen into the past because older years hold few events: 2000 to 2009, 2010 to 2014, 2015 to 2017, 2018 to 2019, 2020 to 2021, 2022 to 2023, 2024, 2025, 2026. Below zoom 7: the event-density overview. |
+| Flood events by kind of place | Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7: the event-density overview. |
+| Flood events by reported duration | Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7: the event-density overview. |
 
 Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more.
 

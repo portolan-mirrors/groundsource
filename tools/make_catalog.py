@@ -219,7 +219,7 @@ def fill_style(name: str, desc: str, colour: list, opacity=0.75) -> dict:
                  "paint": {"line-color": "#4d4d4d", "line-width": 0.4, "line-opacity": 0.6}}]}
 
 
-OVERVIEW = f" Below zoom {gs.DENSITY_MAXZOOM}: the event-density overview (see the README)."
+OVERVIEW = f" Below zoom {gs.DENSITY_MAXZOOM}: the event-density overview."
 DENSITY_NOTE = (f" Below zoom {gs.DENSITY_MAXZOOM} every style shows the overview instead: "
                 f"events per {gs.DENSITY_CELL_DEG}° cell (`event_density` layer, by each "
                 f"geometry's point on surface), in purples: {DENSITY_LABELS}.")

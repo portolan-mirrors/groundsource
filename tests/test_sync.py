@@ -9,6 +9,9 @@ from __future__ import annotations
 import contextlib
 import copy
 import io
+import datetime as dt
+import email.utils
+import urllib.error
 import json
 import sys
 import tempfile
@@ -146,6 +149,25 @@ for child_code, want in ((1, 1), (2, 2)):
                 contextlib.redirect_stdout(out := io.StringIO()):
             sync.main()
         expect(changed(out.getvalue()) == "probe", "after a failed rebuild the version is pending")
+
+# Retry-After: delta-seconds, HTTP-date, junk, and a wait past the cap.
+expect(sync.retry_after("120", 30) == 120, "Retry-After seconds")
+expect(sync.retry_after("not a date", 30) == 30, "unparseable Retry-After falls back")
+expect(sync.retry_after(None, 30) == 30, "no Retry-After uses the backoff")
+expect(0 < sync.retry_after(email.utils.format_datetime(
+    dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=90), usegmt=True), 30) <= 91,
+    "Retry-After HTTP-date")
+slow = urllib.error.HTTPError("u", 429, "slow", {"Retry-After": "3600"}, None)
+sleeps = mock.Mock()
+with mock.patch.object(sync.urllib.request, "urlopen", mock.Mock(side_effect=slow)), \
+        mock.patch.object(sync.time, "sleep", sleeps), \
+        contextlib.redirect_stdout(io.StringIO()):
+    try:
+        sync.request("https://zenodo.org/x")
+        raised = False
+    except urllib.error.HTTPError:
+        raised = True
+expect(raised and not sleeps.called, "a Retry-After past the cap stops without retrying early")
 
 expect(sync.same({"record_id": state["record_id"], "file": {"md5": state["file"]["md5"]}},
                  state), "the recorded state must equal itself")

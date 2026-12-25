@@ -31,8 +31,10 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import email.utils
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -65,6 +67,25 @@ def output(**kv: str) -> None:
                 f.write(f"{k}={v}\n")
 
 
+MAX_WAIT = 600
+
+
+def retry_after(value: str | None, default: int) -> int:
+    """Seconds from a Retry-After header (delta-seconds or HTTP-date), else default."""
+    if not value:
+        return default
+    value = value.strip()
+    if value.isdigit():
+        return int(value)
+    try:
+        when = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return default
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.timezone.utc)
+    return max(0, math.ceil((when - dt.datetime.now(dt.timezone.utc)).total_seconds()))
+
+
 def request(url: str):
     """urlopen with a generic User-Agent and a polite backoff on 429/403/5xx."""
     delay = 30
@@ -76,10 +97,14 @@ def request(url: str):
         except urllib.error.HTTPError as exc:
             if exc.code not in (403, 429, 500, 502, 503, 504) or attempt == TRIES:
                 raise
-            wait = int(exc.headers.get("Retry-After") or delay)
+            wait = retry_after(exc.headers.get("Retry-After"), delay)
+            if wait > MAX_WAIT:
+                # Never come back sooner than Zenodo asked; give up instead.
+                print(f"  HTTP {exc.code}: Zenodo asks for {wait}s; stopping", flush=True)
+                raise
             print(f"  HTTP {exc.code} from Zenodo; waiting {wait}s (try {attempt}/{TRIES})",
                   flush=True)
-            time.sleep(min(wait, 600))
+            time.sleep(wait)
             delay *= 2
     raise AssertionError("unreachable")
 
