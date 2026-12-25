@@ -25,5 +25,6 @@ Files, all in the bucket under <https://data.source.coop/portolan-mirrors/ground
 - `flood-events/flood-events.pmtiles`: vector tiles for maps: the event polygons, and an
   overview layer of events per 0.5° cell for the world view.
 
-The data is CC BY 4.0. Cite the Zenodo DOI given in the collection's `sci:citation`. The
+The licence is in each document's `license` field; cite the DOI in the collection's
+`sci:citation`. The
 mirror's repository is <https://github.com/portolan-mirrors/groundsource>.

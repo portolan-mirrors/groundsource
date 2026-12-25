@@ -9,7 +9,7 @@ count anything.
 - Tiles: `https://data.source.coop/portolan-mirrors/groundsource/flood-events/flood-events.pmtiles`
   (layers `flood_events` and `event_density`)
 - Source: Zenodo record [24553440](https://zenodo.org/records/24553440), file
-  `groundsource.parquet`, CC BY 4.0. Method: the [preprint](https://doi.org/10.31223/X5RR2K),
+  `groundsource.parquet` (licence in the collection's `license` field). Method: the [preprint](https://doi.org/10.31223/X5RR2K),
   which describes version 1.
 
 ## What a row is
@@ -22,8 +22,9 @@ storm that floods many places gives one row per place. So:
 - Count rows as reported flooded places (place-events), not as floods.
 - The same place recurs across years. `english_location_name` is not an id, and two places can
   share a name.
-- `geometry` is the boundary of the place the news named. The preprint (section 2.3) describes a
-  Google Maps polygon, or a point buffered by 0.001° where Maps has no polygon. It is not a flood
+- `geometry` is the boundary of the place the news named. The preprint (section 2.3) takes it from
+  Google's WebRef entity index, or from the Google Maps Geocoding API when no WebRef entity
+  matched, and buffers a point by 0.001° where Maps has no polygon. It is not a flood
   extent, so do not sum `area_km2` as flooded area.
 
 `location_type` says what kind of place it is (the Zenodo record lists the 16 values). The two
@@ -85,22 +86,14 @@ point. For an official boundary set, join `geometry` to your own boundaries inst
 
 ## Recipes
 
-Tested with DuckDB 2.0.1 (Python), with `INSTALL spatial; LOAD spatial;` for the spatial one.
+Tested by `tests/test_queries.py` with the DuckDB that `requirements.txt` pins, with `INSTALL spatial; LOAD spatial;` for the spatial one.
 Each reads the file straight from the bucket. The file is in Hilbert order, so nearby rows share
-row groups and a `bbox` filter can skip most of them (`gpio check all` estimates that a typical
-spatial query reads 6% of the bytes).
+row groups and a `bbox` filter can skip most of them (run `gpio check all` on the file for its estimate of
+the share of bytes a typical spatial query reads).
 
-Events in one country by year (Bangladesh):
+Events in one country by year: the README's quickstart (Bangladesh) runs as is.
 
-```sql
-SELECT substr(flood_start_date, 1, 4) AS year, count(*) AS events
-FROM read_parquet('https://data.source.coop/portolan-mirrors/groundsource/flood-events/flood-events.parquet')
-WHERE country_iso3 = 'BGD'
-GROUP BY year
-ORDER BY year;
-```
-
-Events per country and year, as a long table (the issue's "events per country and year"):
+Events per country and year, as a long table:
 
 ```sql
 SELECT country_iso3, any_value(country_name) AS country,

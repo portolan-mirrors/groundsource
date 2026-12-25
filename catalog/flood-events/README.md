@@ -9,8 +9,9 @@ Groundsource version 2, Google Research's global record of **795,880 flood event
 Each row says that news articles reported flooding at one named place over a run of days.
 Google's pipeline (the [preprint](https://doi.org/10.31223/X5RR2K), section 2) collects articles where flooding
 is the main subject, has Gemini decide whether an article reports an actual flood and extract
-the dates and the flooded places, then maps each place to a Google Maps polygon. Where Maps has
-only a point, the point is buffered by 0.001°. Reports of the same place on the same or
+the dates and the flooded places, then takes each place's polygon from Google's WebRef entity
+index, or from the Google Maps Geocoding API when no WebRef entity matched (section 2.3). Where
+Maps has only a point, the point is buffered by 0.001°. Reports of the same place on the same or
 consecutive days are merged into one event.
 
 So the geometry is the boundary of the place named (a district, a town, a street, a park), not
@@ -166,7 +167,7 @@ the query); and cross-check against an independent catalogue such as GDACS for s
 | `latest_publish_date` | string | Zenodo: "Latest localized publication date (YYYY-MM-DD) among the corroborating news articles." Text. |
 | `country_iso3` | string | Added by this mirror, not by Google. ISO 3166-1 alpha-3 code of the Natural Earth 1:10m Admin 0 v5.1.2 country (`ISO_A3_EH`) that contains the geometry's `ST_PointOnSurface`, or the nearest one within 0.5° when none contains it. NULL where Natural Earth has no ISO code (Kosovo, Somaliland, N. Cyprus and other disputed or special areas: `country_name` is still set) or no country is near. De facto boundaries, not a legal statement. |
 | `country_name` | string | Added by this mirror. Natural Earth `NAME` of the same country. |
-| `country_match` | string | Added by this mirror. How the country was assigned: `within` (the point is inside the country polygon), `nearest` (the closest country within 0.5°), or NULL (none). Counts: `within` 784,137, `nearest` 11,726, `none` 17. |
+| `country_match` | string | Added by this mirror. How the country was assigned: `within` (the point is inside the country polygon), `nearest` (the closest country within 0.5°), or NULL (none). Counts: `within` 784,137, `nearest` 11,726, NULL 17. |
 | `bbox` | struct | Added by this mirror. The geometry's bounding box (xmin, ymin, xmax, ymax), the GeoParquet 1.1 covering column, for fast spatial filters. |
 
 ## Provenance

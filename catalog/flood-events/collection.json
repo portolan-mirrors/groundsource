@@ -320,7 +320,7 @@
     {
       "name": "country_match",
       "type": "string",
-      "description": "Added by this mirror. How the country was assigned: `within` (the point is inside the country polygon), `nearest` (the closest country within 0.5°), or NULL (none). Counts: `within` 784,137, `nearest` 11,726, `none` 17."
+      "description": "Added by this mirror. How the country was assigned: `within` (the point is inside the country polygon), `nearest` (the closest country within 0.5°), or NULL (none). Counts: `within` 784,137, `nearest` 11,726, NULL 17."
     },
     {
       "name": "bbox",

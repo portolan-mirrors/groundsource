@@ -274,7 +274,8 @@ def fmt_ctx(rep: dict) -> dict:
             "p50": rep["area_km2"]["p50"], "amax": rep["area_km2"]["max"],
             "late": rep["published_after_end"], "ne": f"1:10m Admin 0 {gs.NE_VERSION}",
             "deg": gs.NEAREST_MAX_DEG,
-            "matches": ", ".join(f"`{m}` {n:,}" for m, n in rep["country_match"])}
+            "matches": ", ".join(f"`{m}` {n:,}" if m != "none" else f"NULL {n:,}"
+                                 for m, n in rep["country_match"])}
 
 
 def table_columns(rep: dict) -> list[dict]:
@@ -455,8 +456,9 @@ def collection_readme(coll: dict, rep: dict, up: dict) -> str:
 Each row says that news articles reported flooding at one named place over a run of days.
 Google's pipeline (the [preprint]({gs.PAPER_URL}), section 2) collects articles where flooding
 is the main subject, has Gemini decide whether an article reports an actual flood and extract
-the dates and the flooded places, then maps each place to a Google Maps polygon. Where Maps has
-only a point, the point is buffered by 0.001°. Reports of the same place on the same or
+the dates and the flooded places, then takes each place's polygon from Google's WebRef entity
+index, or from the Google Maps Geocoding API when no WebRef entity matched (section 2.3). Where
+Maps has only a point, the point is buffered by 0.001°. Reports of the same place on the same or
 consecutive days are merged into one event.
 
 So the geometry is the boundary of the place named (a district, a town, a street, a park), not
