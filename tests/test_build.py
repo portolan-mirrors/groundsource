@@ -54,13 +54,14 @@ import hashlib  # noqa: E402
 import tempfile  # noqa: E402
 from unittest import mock  # noqa: E402
 
-import duckdb  # noqa: E402
+import pyarrow as pa  # noqa: E402
+import pyarrow.parquet as papq  # noqa: E402
 
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
     (work / "upstream").mkdir()
     bad = work / "upstream" / "x.parquet"
-    duckdb.sql(f"COPY (SELECT 'a' AS uuid, 1 AS other) TO '{bad}' (FORMAT parquet)")
+    papq.write_table(pa.table({"uuid": ["a"], "other": [1]}), bad)
     fake = {"record_id": "0", "file": {"key": "x.parquet", "size": bad.stat().st_size,
                                        "md5": hashlib.md5(bad.read_bytes()).hexdigest()}}
     st = work / "upstream.json"
@@ -68,7 +69,8 @@ with tempfile.TemporaryDirectory() as tmp:
     gpio_calls = mock.Mock(side_effect=AssertionError("gpio ran"))
     with mock.patch.object(build_data, "UPSTREAM", st), \
             mock.patch.object(build_data, "natural_earth", lambda w: None), \
-            mock.patch.object(build_data, "run", gpio_calls):
+            mock.patch.object(build_data, "run", gpio_calls), \
+            mock.patch.dict(sys.modules, {"duckdb": None}):  # offline: no DuckDB needed
         try:
             build_data.build(work)
             code = 0

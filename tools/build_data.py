@@ -143,7 +143,7 @@ def run(cmd: list[str]) -> None:
 
 
 def build(work: Path) -> None:
-    import duckdb
+    import pyarrow.parquet as papq
 
     up = json.loads(UPSTREAM.read_text())
     f = up["file"]
@@ -152,6 +152,14 @@ def build(work: Path) -> None:
         raise SystemExit(f"{src} is missing; tools/sync.py downloads it")
     if src.stat().st_size != f["size"] or md5_file(src) != f["md5"]:
         raise SystemExit(f"{src} does not match Zenodo's size and md5 for record {up['record_id']}")
+    # The schema check comes first: a changed column set (a renamed geometry
+    # column included) exits 2 before gpio sees the file. pyarrow reads only
+    # the footer, so this needs no DuckDB extension and no network.
+    cols = papq.read_schema(src).names
+    if cols != gs.UPSTREAM_COLUMNS:
+        refuse(f"upstream columns changed: {cols}")
+
+    import duckdb
     ne = natural_earth(work)
 
     stage = work / "build"
@@ -161,14 +169,9 @@ def build(work: Path) -> None:
     pq = stage / f"{gs.COLLECTION}.parquet"
     pm = stage / f"{gs.COLLECTION}.pmtiles"
 
-    # The schema check comes first: a changed column set (a renamed geometry
-    # column included) exits 2 before gpio sees the file.
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     con.execute(f"CREATE VIEW src AS SELECT * FROM read_parquet('{src}')")
-    cols = [r[0] for r in con.execute("DESCRIBE src").fetchall()]
-    if cols != gs.UPSTREAM_COLUMNS:
-        refuse(f"upstream columns changed: {cols}")
     src_rows = con.execute("SELECT count(*) FROM src").fetchone()[0]
 
     sorted_pq = stage / "sorted.parquet"
