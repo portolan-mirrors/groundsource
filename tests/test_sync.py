@@ -118,6 +118,35 @@ sha["files"][0]["checksum"] = "sha256:" + "0" * 64
 code, _out = run(sha, "--probe-only")
 expect(code == 2, "a non-md5 checksum must stop for review")
 
+# A rebuild that fails part-way must leave tools/upstream.json as it was, so the
+# next probe still reports the new version; a schema refusal (exit 2) stays 2.
+for child_code, want in ((1, 1), (2, 2)):
+    with tempfile.TemporaryDirectory() as tmp:
+        st = Path(tmp) / "upstream.json"
+        st.write_text(json.dumps(state))
+        failing = mock.Mock(return_value=mock.Mock(returncode=child_code))
+        argv = ["sync.py", "--work", tmp]
+        with mock.patch.object(sync, "UPSTREAM", st), \
+                mock.patch.object(sync, "request", lambda url: Answer(json.dumps(new).encode())), \
+                mock.patch.object(sync, "download", lambda seen, work: None), \
+                mock.patch.object(sync.subprocess, "run", failing), \
+                mock.patch.object(sys, "argv", argv), \
+                mock.patch.dict("os.environ", {"GITHUB_OUTPUT": ""}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            try:
+                code = sync.main()
+            except SystemExit as exc:
+                code = exc.code
+        expect(code == want, f"a build exiting {child_code} must exit {want}, got {code}")
+        expect(json.loads(st.read_text()) == state, "a failed rebuild must restore the state")
+        with mock.patch.object(sync, "UPSTREAM", st), \
+                mock.patch.object(sync, "request", lambda url: Answer(json.dumps(new).encode())), \
+                mock.patch.object(sys, "argv", ["sync.py", "--probe-only"]), \
+                mock.patch.dict("os.environ", {"GITHUB_OUTPUT": ""}), \
+                contextlib.redirect_stdout(out := io.StringIO()):
+            sync.main()
+        expect(changed(out.getvalue()) == "probe", "after a failed rebuild the version is pending")
+
 expect(sync.same({"record_id": state["record_id"], "file": {"md5": state["file"]["md5"]}},
                  state), "the recorded state must equal itself")
 

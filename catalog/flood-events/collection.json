@@ -84,7 +84,7 @@
       "href": "./flood-events.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Groundsource flood events, GeoParquet (Google's columns unchanged, plus bbox and country)",
-      "description": "Every row and value of the Zenodo file, Hilbert-sorted, as GeoParquet 1.1 with a bbox covering column, ZSTD and 49,152-row groups, plus `country_iso3`, `country_name` and `country_match` derived by this mirror.",
+      "description": "Every row and value of the Zenodo file, Hilbert-sorted, as GeoParquet 1.1 with a bbox covering column, ZSTD and 16,384-row groups, plus `country_iso3`, `country_name` and `country_match` derived by this mirror.",
       "roles": [
         "data"
       ],

@@ -106,13 +106,17 @@ jobs:
         run: |
           python -m pip install -r requirements.txt uv 'rashid>=0.5.2,<0.6.0'
           uv tool install --python 3.12 geoparquet-io==1.8.0
+          echo "$(uv tool dir --bin)" >> "$GITHUB_PATH"
           npm install --global stac-node-validator@2.0.0
           sudo apt-get update -q && sudo apt-get install -y -q build-essential libsqlite3-dev zlib1g-dev
           # v2.82.0 has no tag upstream (the newest tag is 2.79.0); pin its commit.
           git clone -q https://github.com/felt/tippecanoe /tmp/tippecanoe
           git -C /tmp/tippecanoe checkout -q a888304b19cf1ed144341a8218a9421f47248d4e
           grep -q '"v2.82.0"' /tmp/tippecanoe/version.hpp
-          make -C /tmp/tippecanoe -j4 tippecanoe && sudo cp /tmp/tippecanoe/tippecanoe /usr/local/bin/
+          make -C /tmp/tippecanoe -j4 tippecanoe tile-join
+          sudo cp /tmp/tippecanoe/tippecanoe /tmp/tippecanoe/tile-join /usr/local/bin/
+          # tools/build_data.py needs all three; fail here, not after the build.
+          command -v tippecanoe && command -v tile-join && "$(uv tool dir --bin)/gpio" --version
 
       # The thumbnail renderer. tools/sync.py keeps the previous image when the
       # server is down or a render fails its blank check.

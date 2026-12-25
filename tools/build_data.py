@@ -27,7 +27,8 @@ Steps:
    styles read: start_year and duration_days. Tile an overview layer, events
    per 0.5-degree cell (zoom 0 to 7, complete), and join the two with tile-join.
 5. Guards: the row count equals the source's, uuid is unique, the columns are as
-   expected, every location_type is one Zenodo lists.
+   expected, every location_type is one Zenodo lists. A changed column set or an
+   unlisted location_type exits 2 (needs review); any other failure exits 1.
 
 The build holds <work>/.build.lock exclusively; tools/upload_data.py takes it shared.
 """
@@ -61,10 +62,7 @@ TIPPECANOE = ["-Z0", "-z12", "--drop-densest-as-needed", "--extend-zooms-if-stil
 # (the cells are squares). Zoom 0 to 7, where the styles switch to polygons.
 TIPPECANOE_DENSITY = ["-Z0", f"-z{gs.DENSITY_MAXZOOM}", "--no-feature-limit",
                       "--no-tile-size-limit", "--no-simplification", "--no-tile-stats"]
-# Smaller than gpio's 49,152 default: gpio 1.8.0 measures the written file's
-# geometry stats inside a fixed 256 MB DuckDB limit, which these polygons
-# overflow at the default row-group size (an upstream gpio bug).
-ROW_GROUP = 16384
+ROW_GROUP = gs.ROW_GROUP
 TILE_COLUMNS = ["uuid", "flood_start_date", "flood_end_date", "location_type",
                 "english_location_name", "area_km2", "country_iso3"]
 
@@ -132,6 +130,13 @@ def append_columns(sorted_pq: Path, lookup, dest: Path) -> None:
             writer.close()
 
 
+def refuse(reason: str) -> None:
+    """A change in the upstream schema: exit 2, which tools/sync.py reports as
+    needing a person (a new column set or code list needs reviewed docs)."""
+    print(f"needs review: {reason}", file=sys.stderr)
+    raise SystemExit(2)
+
+
 def run(cmd: list[str]) -> None:
     print("+", " ".join(cmd), flush=True)
     subprocess.run(cmd, check=True)
@@ -166,7 +171,7 @@ def build(work: Path) -> None:
     con.execute(f"CREATE VIEW src AS SELECT * FROM read_parquet('{src}')")
     cols = [r[0] for r in con.execute("DESCRIBE src").fetchall()]
     if cols != gs.UPSTREAM_COLUMNS:
-        raise SystemExit(f"upstream columns changed: {cols}")
+        refuse(f"upstream columns changed: {cols}")
     src_rows = con.execute("SELECT count(*) FROM src").fetchone()[0]
     con.execute(f"""CREATE VIEW srt AS SELECT * FROM read_parquet('{sorted_pq}',
                     file_row_number = true)""")
@@ -218,7 +223,7 @@ def build(work: Path) -> None:
     odd = con.execute("SELECT DISTINCT location_type FROM out").fetchall()
     unknown = sorted({v for (v,) in odd} - set(gs.LOCATION_TYPES))
     if unknown:
-        raise SystemExit(f"guard failed: undocumented location_type {unknown}")
+        refuse(f"undocumented location_type {unknown}")
     # The copied columns must hash the same as the source's (order-free).
     h_src = con.execute("SELECT bit_xor(hash(uuid, flood_start_date, flood_end_date, "
                         "ST_AsWKB(geometry), area_km2, english_location_name, location_type, "

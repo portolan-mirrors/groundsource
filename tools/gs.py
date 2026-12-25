@@ -15,6 +15,10 @@ LAYER = "flood_events"
 DENSITY_LAYER = "event_density"
 DENSITY_CELL_DEG = 0.5
 DENSITY_MAXZOOM = 7
+# Rows per GeoParquet row group. Smaller than gpio's 49,152 default: gpio 1.8.0
+# measures the written file's geometry stats inside a fixed 256 MB DuckDB
+# limit, which these polygons overflow at the default size (a gpio bug).
+ROW_GROUP = 16384
 
 # Zenodo. The concept record groups every version; its "latest" endpoint is
 # the one request the weekly probe makes.

@@ -18,8 +18,9 @@ maintainer) runs ``tools/upload_data.py --confirm --force --data-dir DIR/publish
 and then ``tools/publish.py --confirm``, and commits ``catalog/`` and ``tools/*.json``.
 
 Exit 2 means a change that needs a person: the licence is no longer CC BY 4.0,
-the record no longer holds exactly one parquet file, or the file's columns
-changed (tools/build_data.py refuses them). Zenodo rate limits: the client
+the record no longer holds exactly one parquet file, or the file's columns or
+location types changed (tools/build_data.py exits 2 for those). A failed
+rebuild restores ``tools/upstream.json``, so the next run tries again. Zenodo rate limits: the client
 sends a generic User-Agent, backs off on 429 and 403 honouring Retry-After,
 and gives up after four tries rather than retrying harder.
 
@@ -189,24 +190,46 @@ def main() -> int:
 
     work = a.work.resolve()
     download(seen, work)
-    # Rows are unknown until the build counts them; the guard compares the
-    # next build with this count.
+    previous = UPSTREAM.read_text() if UPSTREAM.exists() else None
+    try:
+        return rebuild(seen, have, work, a.chiitiler_port)
+    except BaseException:
+        # Restore the last built state, so a rerun after the fix sees the new
+        # version as still pending instead of "no new version".
+        if previous is None:
+            UPSTREAM.unlink(missing_ok=True)
+        else:
+            UPSTREAM.write_text(previous)
+        raise
+
+
+def step(cmd: list[str]) -> None:
+    """Run a tool; its exit code becomes ours (2 = needs review, else failure)."""
+    r = subprocess.run(cmd)
+    if r.returncode != 0:
+        print(f"{Path(cmd[1]).name} exited {r.returncode}")
+        raise SystemExit(2 if r.returncode == 2 else 1)
+
+
+def rebuild(seen: dict, have: dict, work: Path, port: int) -> int:
+    # build_data.py reads the candidate record. For the same file, the previous
+    # row count is known and the build must reproduce it; a new file has none.
     record = {**seen, "checked": now(), "synced": now()}
-    record["file"]["rows"] = None
+    same_file = seen["file"]["md5"] == have.get("file", {}).get("md5")
+    record["file"]["rows"] = have.get("file", {}).get("rows") if same_file else None
     UPSTREAM.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
     py = sys.executable
-    subprocess.run([py, str(ROOT / "tools/build_data.py"), "--work", str(work)], check=True)
+    step([py, str(ROOT / "tools/build_data.py"), "--work", str(work)])
     rows = json.loads((ROOT / "tools/build_report.json").read_text())["rows"]
     record["file"]["rows"] = rows
     UPSTREAM.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
     data = work / "publish"
-    subprocess.run([py, str(ROOT / "tools/make_catalog.py"), "--data-dir", str(data)], check=True)
-    if chiitiler_up(a.chiitiler_port):
+    step([py, str(ROOT / "tools/make_catalog.py"), "--data-dir", str(data)])
+    if chiitiler_up(port):
         r = subprocess.run([py, str(ROOT / "tools/thumbnail.py"), "--data-dir", str(data),
-                            "--port", str(a.chiitiler_port)])
+                            "--port", str(port)])
         if r.returncode == 0:
-            subprocess.run([py, str(ROOT / "tools/make_catalog.py"), "--data-dir", str(data)],
-                           check=True)
+            step([py, str(ROOT / "tools/make_catalog.py"), "--data-dir", str(data)])
         else:
             print("::warning::thumbnail render failed; the previous image stays")
     else:
@@ -215,7 +238,6 @@ def main() -> int:
     print(f"rebuilt. Next: tools/upload_data.py --confirm --force --data-dir {data}, "
           "then tools/publish.py --confirm, then commit catalog/ and tools/*.json")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

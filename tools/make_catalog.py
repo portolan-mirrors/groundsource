@@ -335,7 +335,7 @@ def collection(rep: dict, up: dict, data_dir: Path | None) -> dict:
                  "title": f"{TITLE}, GeoParquet (Google's columns unchanged, plus bbox and country)",
                  "description": "Every row and value of the Zenodo file, Hilbert-sorted, as "
                                 "GeoParquet 1.1 with a bbox covering column, ZSTD and "
-                                "49,152-row groups, plus `country_iso3`, `country_name` and "
+                                f"{gs.ROW_GROUP:,}-row groups, plus `country_iso3`, `country_name` and "
                                 "`country_match` derived by this mirror.",
                  "roles": ["data"], **info("data", f"{CID}.parquet"),
                  "table:primary_geometry": "geometry", "table:row_count": rep["rows"]},
