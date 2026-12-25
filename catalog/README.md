@@ -15,7 +15,8 @@ Mirror of [Groundsource](https://zenodo.org/records/24553440), Google Research's
 Google Research publishes Groundsource on Zenodo as one GeoParquet file per version. The concept
 DOI [10.5281/zenodo.18647053](https://doi.org/10.5281/zenodo.18647053) resolves to the newest version. This
 mirror carries record [24553440](https://zenodo.org/records/24553440) of 2026-11-26. Earlier
-versions stay on Zenodo under their own DOIs. The method is in the
+versions stay on Zenodo under their own DOIs. Zenodo publishes no STAC for the record, so the
+catalog has a `via` link to the record page and no `canonical` link. The method is in the
 [preprint](https://doi.org/10.31223/X5RR2K), which describes version 1, and on the
 [Google Research blog](https://research.google/blog/introducing-groundsource-turning-news-reports-into-data-with-gemini/).
 

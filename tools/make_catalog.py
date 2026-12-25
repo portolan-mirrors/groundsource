@@ -219,6 +219,7 @@ def fill_style(name: str, desc: str, colour: list, opacity=0.75) -> dict:
                  "paint": {"line-color": "#4d4d4d", "line-width": 0.4, "line-opacity": 0.6}}]}
 
 
+OVERVIEW = f" Below zoom {gs.DENSITY_MAXZOOM}: the event-density overview (see the README)."
 DENSITY_NOTE = (f" Below zoom {gs.DENSITY_MAXZOOM} every style shows the overview instead: "
                 f"events per {gs.DENSITY_CELL_DEG}° cell (`event_density` layer, by each "
                 f"geometry's point on surface), in purples: {DENSITY_LABELS}.")
@@ -231,7 +232,7 @@ def styles(rep: dict) -> list[tuple[str, str, str, dict]]:
     year_desc = ("Year the flood started (`start_year`, from `flood_start_date`), from pale "
                  "for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen "
                  "into the past because older years hold few events: "
-                 + ", ".join(YEAR_LABELS) + "." + DENSITY_NOTE)
+                 + ", ".join(YEAR_LABELS) + "." + OVERVIEW)
     types = [t for t, _n in rep["location_types"]]
     unknown = sorted(set(types) - set(TYPE_COLOURS))
     if unknown:
@@ -244,13 +245,13 @@ def styles(rep: dict) -> list[tuple[str, str, str, dict]]:
     type_desc = ("Kind of place the news named (`location_type`): purples for administrative "
                  "areas, oranges for localities, greens and blues for natural features and "
                  "water, greys for routes and transport, pinks for facilities and points of "
-                 "interest." + DENSITY_NOTE)
+                 "interest." + OVERVIEW)
     dur = ["step", ["get", "duration_days"], DUR_FIRST]
     for lo, col in DUR_STEPS:
         dur += [lo, col]
     dur_desc = ("Reported duration in days (`duration_days` = `flood_end_date` - "
                 "`flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. "
-                "Darker is longer." + DENSITY_NOTE)
+                "Darker is longer." + OVERVIEW)
     return [
         ("by-year", "Flood events by start year", year_desc,
          fill_style("Groundsource flood events by start year", year_desc, year)),
@@ -463,7 +464,7 @@ the area under water. One storm gives many rows, one per place reported. The pre
 the dataset "entity-based rather than meteorology-based". There is no severity, depth or
 damage field.
 
-This version has **{rep['rows']:,} events**, starting from {rep['first_start']} to
+This version has **{rep['rows']:,} events**, with start dates from {rep['first_start']} to
 {rep['last_start']}. Events per start year:
 
 {years}
@@ -507,6 +508,8 @@ filter that reads only the matching row groups, and events in a date window.
 |---|---|
 {style_rows}
 
+{DENSITY_NOTE.strip()}
+
 ## Uses
 
 - Flash flood forecasting. The [Google Research blog]({gs.BLOG_URL}) presents Groundsource as
@@ -541,19 +544,22 @@ the query); and cross-check against an independent catalogue such as GDACS for s
 - Precision. In version 1, Google's manual review of 400 random events found location and dates
   both correct for 60% ± 5%, and usable with small errors for another 22%. The other 18% were
   wrong: a "flood of emails", a town placed in the wrong state, or wrong dates ([preprint]({gs.PAPER_URL}),
-  section 4.1). Google has not published a review of version 2. Errors are not random: they
-  cluster around ambiguous place names.
+  section 4.1). Google has not published a review of version 2. The preprint expects the errors
+  to be correlated rather than random, for example geocoding errors around ambiguous place
+  names.
 - Coverage follows the news. The preprint found recall of 96% for GDACS floods in the United
   States but 39% in Papua New Guinea and 50% in Gabon, and lower recall for minor floods
   (section 4.3). Missing rows are not evidence of no flooding.
-- Version 2 is not version 1. The preprint describes version 1 ({gs.CONCEPT_DOI}, 2.6 million
-  records, columns `start_date` and `end_date`, events longer than seven days removed). This
+- Version 2 is not version 1. The preprint describes version 1 (Zenodo record
+  [{gs.V1_RECORD}](https://doi.org/{gs.V1_DOI}) of {gs.V1_DATE}: 2.6 million records, columns
+  `start_date` and `end_date`, events longer than seven days removed). This
   version has {rep['rows']:,} rows, new columns, and {d['over_7_days']:,} events longer than seven
   days (up to {d['max']}). The Zenodo record does not explain the change.
 - Dates are text, as published. `earliest_publish_date` falls after `flood_end_date` for
   {rep['published_after_end']:,} events, so news can lag the flood by days.
 - The country columns are this mirror's, from Natural Earth {gs.NE_VERSION} de facto boundaries
-  and one point per geometry. A place that straddles a border gets one country.
+  and one point per geometry (Natural Earth's [disputed boundaries policy]({gs.NE_DISPUTED})).
+  A place that straddles a border gets one country.
   `country_iso3` is NULL where Natural Earth has no ISO code: {noiso}.
 
 ## Schema
@@ -568,7 +574,9 @@ the query); and cross-check against an independent catalogue such as GDACS for s
   [{gs.CONCEPT_DOI}](https://doi.org/{gs.CONCEPT_DOI}).
 - Conversion: [`tools/build_data.py`]({REPO}/blob/main/tools/build_data.py). The upstream columns
   are copied unchanged, and the build checks a hash over them. Then `gpio sort hilbert
-  --add-bbox` and tippecanoe {' '.join(rep['tippecanoe'])}. Countries come from Natural Earth
+  --add-bbox`, tippecanoe {' '.join(rep['tippecanoe'])} for the polygons, tippecanoe
+  {' '.join(rep['tippecanoe_density'])} for the overview, and `tile-join` to combine them.
+  Countries come from Natural Earth
   [1:10m Admin 0 Countries]({gs.NE_PAGE}) {gs.NE_VERSION} (public domain), sha256-pinned.
 - Metadata regenerated: {up['synced']}. A weekly job asks Zenodo for the newest version and
   rebuilds when the record or the file's md5 changes ([`tools/sync.py`]({REPO}/blob/main/tools/sync.py)).
@@ -643,7 +651,8 @@ def root(coll: dict, rep: dict, up: dict) -> None:
 Google Research publishes Groundsource on Zenodo as one GeoParquet file per version. The concept
 DOI [{gs.CONCEPT_DOI}](https://doi.org/{gs.CONCEPT_DOI}) resolves to the newest version. This
 mirror carries record [{up['record_id']}]({up['record_url']}) of {up['publication_date']}. Earlier
-versions stay on Zenodo under their own DOIs. The method is in the
+versions stay on Zenodo under their own DOIs. Zenodo publishes no STAC for the record, so the
+catalog has a `via` link to the record page and no `canonical` link. The method is in the
 [preprint]({gs.PAPER_URL}), which describes version 1, and on the
 [Google Research blog]({gs.BLOG_URL}).
 

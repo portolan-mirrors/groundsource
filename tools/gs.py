@@ -26,6 +26,11 @@ ZENODO_API = "https://zenodo.org/api/records"
 CONCEPT_RECID = "18647053"
 CONCEPT_DOI = "10.5281/zenodo.18647053"
 FILE_KEY_HINT = ".parquet"
+# Version 1, the version the preprint describes (Zenodo versions listing):
+# record 18647054, 2026-02-15, file groundsource_2026.parquet.
+V1_RECORD = "18647054"
+V1_DOI = "10.5281/zenodo.18647054"
+V1_DATE = "2026-02-15"
 USER_AGENT = "portolan-mirror-sync/1.0 (+https://github.com/portolan-mirrors/groundsource)"
 
 LICENSE_ID = "CC-BY-4.0"
@@ -48,6 +53,7 @@ NE_URL = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
 NE_SHA256 = "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255"
 NE_PAGE = "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/"
 NE_TERMS = "https://www.naturalearthdata.com/about/terms-of-use/"
+NE_DISPUTED = "https://www.naturalearthdata.com/about/disputed-boundaries-policy/"
 # A point that falls in no country polygon (a coast, a lake, a river mouth)
 # takes the nearest country within this many degrees, else stays NULL.
 NEAREST_MAX_DEG = 0.5

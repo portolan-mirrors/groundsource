@@ -49,6 +49,35 @@ expect(cite.startswith("Mayo, Zlydenko et al. (2026).") and up["doi"] in cite,
        f"citation from the Zenodo record: {cite}")
 expect(report["natural_earth"]["sha256"] == gs.NE_SHA256, "build used the pinned Natural Earth")
 
+# A file with another column set exits 2 (needs review) before gpio runs.
+import hashlib  # noqa: E402
+import tempfile  # noqa: E402
+from unittest import mock  # noqa: E402
+
+import duckdb  # noqa: E402
+
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    (work / "upstream").mkdir()
+    bad = work / "upstream" / "x.parquet"
+    duckdb.sql(f"COPY (SELECT 'a' AS uuid, 1 AS other) TO '{bad}' (FORMAT parquet)")
+    fake = {"record_id": "0", "file": {"key": "x.parquet", "size": bad.stat().st_size,
+                                       "md5": hashlib.md5(bad.read_bytes()).hexdigest()}}
+    st = work / "upstream.json"
+    st.write_text(json.dumps(fake))
+    gpio_calls = mock.Mock(side_effect=AssertionError("gpio ran"))
+    with mock.patch.object(build_data, "UPSTREAM", st), \
+            mock.patch.object(build_data, "natural_earth", lambda w: None), \
+            mock.patch.object(build_data, "run", gpio_calls):
+        try:
+            build_data.build(work)
+            code = 0
+        except SystemExit as exc:
+            code = exc.code
+        except AssertionError:
+            code = "gpio"
+    expect(code == 2, f"a changed column set must exit 2 before gpio, got {code}")
+
 if failures:
     raise SystemExit(1)
 print("build gates passed")

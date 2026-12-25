@@ -3,7 +3,7 @@
   "name": "Groundsource flood events by reported duration",
   "metadata": {
     "portolan:collection": "flood-events",
-    "description": "Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more."
+    "description": "Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7: the event-density overview (see the README)."
   },
   "sources": {
     "flood-events": {

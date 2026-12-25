@@ -18,7 +18,7 @@ the area under water. One storm gives many rows, one per place reported. The pre
 the dataset "entity-based rather than meteorology-based". There is no severity, depth or
 damage field.
 
-This version has **795,880 events**, starting from 2000-01-30 to
+This version has **795,880 events**, with start dates from 2000-01-30 to
 2026-08-01. Events per start year:
 
 2000: 116 · 2001: 102 · 2002: 359 · 2003: 101 · 2004: 249 · 2005: 461 · 2006: 490 · 2007: 1,239 · 2008: 1,773 · 2009: 2,987 · 2010: 7,563 · 2011: 5,374 · 2012: 7,173 · 2013: 13,249 · 2014: 19,489 · 2015: 16,645 · 2016: 25,254 · 2017: 29,619 · 2018: 40,669 · 2019: 44,846 · 2020: 53,826 · 2021: 62,619 · 2022: 69,365 · 2023: 83,417 · 2024: 120,522 · 2025: 123,442 · 2026: 64,931
@@ -93,9 +93,11 @@ filter that reads only the matching row groups, and events in a date window.
 
 | Style | What it shows |
 |---|---|
-| Flood events by start year (default) | Year the flood started (`start_year`, from `flood_start_date`), from pale for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen into the past because older years hold few events: 2000 to 2009, 2010 to 2014, 2015 to 2017, 2018 to 2019, 2020 to 2021, 2022 to 2023, 2024, 2025, 2026. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more. |
-| Flood events by kind of place | Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more. |
-| Flood events by reported duration | Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more. |
+| Flood events by start year (default) | Year the flood started (`start_year`, from `flood_start_date`), from pale for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen into the past because older years hold few events: 2000 to 2009, 2010 to 2014, 2015 to 2017, 2018 to 2019, 2020 to 2021, 2022 to 2023, 2024, 2025, 2026. Below zoom 7: the event-density overview (see the README). |
+| Flood events by kind of place | Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7: the event-density overview (see the README). |
+| Flood events by reported duration | Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7: the event-density overview (see the README). |
+
+Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more.
 
 ## Uses
 
@@ -131,19 +133,22 @@ the query); and cross-check against an independent catalogue such as GDACS for s
 - Precision. In version 1, Google's manual review of 400 random events found location and dates
   both correct for 60% ± 5%, and usable with small errors for another 22%. The other 18% were
   wrong: a "flood of emails", a town placed in the wrong state, or wrong dates ([preprint](https://doi.org/10.31223/X5RR2K),
-  section 4.1). Google has not published a review of version 2. Errors are not random: they
-  cluster around ambiguous place names.
+  section 4.1). Google has not published a review of version 2. The preprint expects the errors
+  to be correlated rather than random, for example geocoding errors around ambiguous place
+  names.
 - Coverage follows the news. The preprint found recall of 96% for GDACS floods in the United
   States but 39% in Papua New Guinea and 50% in Gabon, and lower recall for minor floods
   (section 4.3). Missing rows are not evidence of no flooding.
-- Version 2 is not version 1. The preprint describes version 1 (10.5281/zenodo.18647053, 2.6 million
-  records, columns `start_date` and `end_date`, events longer than seven days removed). This
+- Version 2 is not version 1. The preprint describes version 1 (Zenodo record
+  [18647054](https://doi.org/10.5281/zenodo.18647054) of 2026-02-15: 2.6 million records, columns
+  `start_date` and `end_date`, events longer than seven days removed). This
   version has 795,880 rows, new columns, and 32,659 events longer than seven
   days (up to 30). The Zenodo record does not explain the change.
 - Dates are text, as published. `earliest_publish_date` falls after `flood_end_date` for
   90,766 events, so news can lag the flood by days.
 - The country columns are this mirror's, from Natural Earth v5.1.2 de facto boundaries
-  and one point per geometry. A place that straddles a border gets one country.
+  and one point per geometry (Natural Earth's [disputed boundaries policy](https://www.naturalearthdata.com/about/disputed-boundaries-policy/)).
+  A place that straddles a border gets one country.
   `country_iso3` is NULL where Natural Earth has no ISO code: Kosovo (417), N. Cyprus (115), Cyprus U.N. Buffer Zone (41), Somaliland (16), Dhekelia (8), Akrotiri (4).
 
 ## Schema
@@ -172,7 +177,9 @@ the query); and cross-check against an independent catalogue such as GDACS for s
   [10.5281/zenodo.18647053](https://doi.org/10.5281/zenodo.18647053).
 - Conversion: [`tools/build_data.py`](https://github.com/portolan-mirrors/groundsource/blob/main/tools/build_data.py). The upstream columns
   are copied unchanged, and the build checks a hash over them. Then `gpio sort hilbert
-  --add-bbox` and tippecanoe -Z0 -z12 --drop-densest-as-needed --extend-zooms-if-still-dropping --order-by=start_year --simplification=4 --no-tile-stats. Countries come from Natural Earth
+  --add-bbox`, tippecanoe -Z0 -z12 --drop-densest-as-needed --extend-zooms-if-still-dropping --order-by=start_year --simplification=4 --no-tile-stats for the polygons, tippecanoe
+  -Z0 -z7 --no-feature-limit --no-tile-size-limit --no-simplification --no-tile-stats for the overview, and `tile-join` to combine them.
+  Countries come from Natural Earth
   [1:10m Admin 0 Countries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) v5.1.2 (public domain), sha256-pinned.
 - Metadata regenerated: 2026-12-25T08:38:28Z. A weekly job asks Zenodo for the newest version and
   rebuilds when the record or the file's md5 changes ([`tools/sync.py`](https://github.com/portolan-mirrors/groundsource/blob/main/tools/sync.py)).

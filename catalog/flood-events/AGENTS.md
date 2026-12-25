@@ -80,13 +80,15 @@ one `GROUP BY`:
 - `country_name`: Natural Earth's `NAME`. It is set where `country_iso3` is NULL because Natural
   Earth has no ISO code there (Kosovo, N. Cyprus, Somaliland and a few small areas).
 
-Natural Earth draws de facto boundaries. A place that spans a border gets the country of its one
+Natural Earth draws de facto boundaries ([its policy](https://www.naturalearthdata.com/about/disputed-boundaries-policy/)). A place that spans a border gets the country of its one
 point. For an official boundary set, join `geometry` to your own boundaries instead.
 
 ## Recipes
 
-DuckDB 1.1 or later, with `INSTALL spatial; LOAD spatial;` for the spatial ones. Each reads the
-file straight from the bucket; the country and bbox filters read only part of it.
+Tested with DuckDB 2.0.1 (Python), with `INSTALL spatial; LOAD spatial;` for the spatial one.
+Each reads the file straight from the bucket. The file is in Hilbert order, so nearby rows share
+row groups and a `bbox` filter can skip most of them (`gpio check all` estimates that a typical
+spatial query reads 6% of the bytes).
 
 Events in one country by year (Bangladesh):
 
@@ -109,8 +111,7 @@ GROUP BY country_iso3, year
 ORDER BY country_iso3, year;
 ```
 
-Events in a bounding box (Jakarta and surroundings), using the `bbox` column so DuckDB skips
-row groups that cannot match:
+Events in a bounding box (Jakarta and surroundings), using the `bbox` column:
 
 ```sql
 SELECT flood_start_date, flood_end_date, english_location_name, location_type, area_km2
@@ -164,8 +165,9 @@ ORDER BY flood_start_date, english_location_name;
 From the preprint (version 1; Google has not published an evaluation of version 2):
 
 - Precision: in a manual review of 400 random events, 60% ± 5% had location and dates both
-  correct, 22% more were "Approximate" or "Partial", and 18% were "Wrong" (section 4.1). Errors
-  cluster around ambiguous place names, so they are not random.
+  correct, 22% more were "Approximate" or "Partial", and 18% were "Wrong" (section 4.1). The
+  preprint expects the errors to be correlated, not random: geocoding can concentrate errors in
+  some regions or languages, and ambiguous place names were a common failure.
 - Recency: the preprint attributes the growth over time to the growth of digitized news
   (section 4.2). This version's counts grow too:
 

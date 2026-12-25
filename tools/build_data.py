@@ -161,11 +161,8 @@ def build(work: Path) -> None:
     pq = stage / f"{gs.COLLECTION}.parquet"
     pm = stage / f"{gs.COLLECTION}.pmtiles"
 
-    sorted_pq = stage / "sorted.parquet"
-    run(["gpio", "sort", "hilbert", str(src), str(sorted_pq), "--add-bbox",
-         "--geoparquet-version", "1.1", "--compression", "zstd",
-         "--row-group-size", str(ROW_GROUP)])
-
+    # The schema check comes first: a changed column set (a renamed geometry
+    # column included) exits 2 before gpio sees the file.
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     con.execute(f"CREATE VIEW src AS SELECT * FROM read_parquet('{src}')")
@@ -173,6 +170,11 @@ def build(work: Path) -> None:
     if cols != gs.UPSTREAM_COLUMNS:
         refuse(f"upstream columns changed: {cols}")
     src_rows = con.execute("SELECT count(*) FROM src").fetchone()[0]
+
+    sorted_pq = stage / "sorted.parquet"
+    run(["gpio", "sort", "hilbert", str(src), str(sorted_pq), "--add-bbox",
+         "--geoparquet-version", "1.1", "--compression", "zstd",
+         "--row-group-size", str(ROW_GROUP)])
     con.execute(f"""CREATE VIEW srt AS SELECT * FROM read_parquet('{sorted_pq}',
                     file_row_number = true)""")
     # Natural Earth codes: ISO_A3_EH is ISO 3166-1 alpha-3 where one applies
