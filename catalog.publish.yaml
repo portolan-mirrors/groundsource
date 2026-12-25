@@ -1,0 +1,24 @@
+# What publishes, and where.
+#
+# Everything under publish_dir is synced 1:1 to write_prefix. Data files are
+# never placed under publish_dir, so they cannot be published by accident.
+#
+# Local publishing goes through the Source Cooperative data proxy with the
+# maintainer's `source-coop` login (the source-coop-proxy AWS profile runs
+# `source-coop creds` and sets endpoint_url). The workflows rewrite
+# write_prefix to the bucket behind the proxy, drop the profile, and write
+# with the portolan-mirrors org OIDC role.
+
+write_prefix: s3://portolan-mirrors/groundsource
+
+public_base: https://data.source.coop/portolan-mirrors/groundsource
+
+region: us-west-2
+
+profile: source-coop-proxy
+
+publish_dir: catalog
+
+# Built GeoParquet and PMTiles, outside the repository (tools/build_data.py
+# writes them). tools/upload_data.py uploads only the allow-listed suffixes.
+data_dir: ../groundsource-work/publish

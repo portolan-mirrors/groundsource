@@ -1,0 +1,37 @@
+{
+  "record_id": "24553440",
+  "concept_recid": "18647053",
+  "doi": "10.5281/zenodo.24553440",
+  "title": "Groundsource: A Dataset of Flood Events from News",
+  "publication_date": "2026-11-26",
+  "version_index": 1,
+  "license": "cc-by-4.0",
+  "creators": [
+    "Mayo, Rotem",
+    "Zlydenko, Oleg",
+    "Bootbool, Moral",
+    "Fronman, Shmuel",
+    "Gilon, Oren",
+    "Hassidim, Avinatan",
+    "Kratzert, Frederik",
+    "Loike, Gila",
+    "Matias, Yossi",
+    "Nakar, Yonatan",
+    "Nearing, Grey",
+    "Sayag, Reuven",
+    "Sicherman, Amitay",
+    "Zemach, Ido",
+    "Cohen, Deborah"
+  ],
+  "description_html": "<p><em>Groundsource</em> is a global dataset of 795,880 historical flood events spanning 2000-2026, extracted from news articles using Gemini.</p>\n<p><strong>Schema</strong>:<br>uuid (string): Unique identifier for each event record.<br>flood_start_date (string): Start date of the detected flood event (YYYY-MM-DD).<br>flood_end_date (string): End date of the detected flood event (YYYY-MM-DD); identical to flood_start_date for single-day events.<br>earliest_publish_date (string): Earliest localized publication date (YYYY-MM-DD) among the corroborating news articles.<br>latest_publish_date (string): Latest localized publication date (YYYY-MM-DD) among the corroborating news articles.<br>area_km2 (float64): Geodesic area of the reported location geometry on the WGS 84 ellipsoid in square kilometers.<br>location_type (string): Geographic feature category of the mapped entity (one of ADMIN_AREA2, ADMIN_AREA3, ADMIN_AREA4, ADMIN_AREA5, LOCALITY, SUBLOCALITY, ISLAND, WATER_BODY, NATURAL_FEATURE, ROUTE, TRAIL, POINT_OF_INTEREST, PARK, WATER_INFRASTRUCTURE, TRANSPORT_INFRASTRUCTURE, or CRITICAL_FACILITY).<br>english_location_name (string): English or Latin-script name of the mapped geographic entity.<br>geometry (WKB Polygon / MultiPolygon, EPSG:4326): Spatial boundary of the reported location (simplified administrative or feature polygon, buffered polyline, or 0.001&deg;-buffered point).</p>",
+  "record_url": "https://zenodo.org/records/24553440",
+  "file": {
+    "key": "groundsource.parquet",
+    "size": 438367476,
+    "md5": "abd508a8a061b2947a8754c1bde613f4",
+    "url": "https://zenodo.org/api/records/24553440/files/groundsource.parquet/content",
+    "rows": 795880
+  },
+  "checked": "2026-12-25T08:38:28Z",
+  "synced": "2026-12-25T08:38:28Z"
+}

@@ -1,0 +1,424 @@
+{
+  "record_id": "24553440",
+  "rows": 795880,
+  "columns": [
+    [
+      "uuid",
+      "VARCHAR"
+    ],
+    [
+      "flood_start_date",
+      "VARCHAR"
+    ],
+    [
+      "flood_end_date",
+      "VARCHAR"
+    ],
+    [
+      "geometry",
+      "GEOMETRY('OGC:CRS84')"
+    ],
+    [
+      "area_km2",
+      "DOUBLE"
+    ],
+    [
+      "english_location_name",
+      "VARCHAR"
+    ],
+    [
+      "location_type",
+      "VARCHAR"
+    ],
+    [
+      "earliest_publish_date",
+      "VARCHAR"
+    ],
+    [
+      "latest_publish_date",
+      "VARCHAR"
+    ],
+    [
+      "country_iso3",
+      "VARCHAR"
+    ],
+    [
+      "country_name",
+      "VARCHAR"
+    ],
+    [
+      "country_match",
+      "VARCHAR"
+    ],
+    [
+      "bbox",
+      "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+  ],
+  "bbox": [
+    -179.97674,
+    -54.939997,
+    179.998328,
+    73.164447
+  ],
+  "first_start": "2000-01-30",
+  "last_start": "2026-08-01",
+  "last_end": "2026-08-01",
+  "first_publish": "2000-02-19",
+  "last_publish": "2026-08-01",
+  "years": [
+    [
+      "2000",
+      116
+    ],
+    [
+      "2001",
+      102
+    ],
+    [
+      "2002",
+      359
+    ],
+    [
+      "2003",
+      101
+    ],
+    [
+      "2004",
+      249
+    ],
+    [
+      "2005",
+      461
+    ],
+    [
+      "2006",
+      490
+    ],
+    [
+      "2007",
+      1239
+    ],
+    [
+      "2008",
+      1773
+    ],
+    [
+      "2009",
+      2987
+    ],
+    [
+      "2010",
+      7563
+    ],
+    [
+      "2011",
+      5374
+    ],
+    [
+      "2012",
+      7173
+    ],
+    [
+      "2013",
+      13249
+    ],
+    [
+      "2014",
+      19489
+    ],
+    [
+      "2015",
+      16645
+    ],
+    [
+      "2016",
+      25254
+    ],
+    [
+      "2017",
+      29619
+    ],
+    [
+      "2018",
+      40669
+    ],
+    [
+      "2019",
+      44846
+    ],
+    [
+      "2020",
+      53826
+    ],
+    [
+      "2021",
+      62619
+    ],
+    [
+      "2022",
+      69365
+    ],
+    [
+      "2023",
+      83417
+    ],
+    [
+      "2024",
+      120522
+    ],
+    [
+      "2025",
+      123442
+    ],
+    [
+      "2026",
+      64931
+    ]
+  ],
+  "location_types": [
+    [
+      "LOCALITY",
+      406881
+    ],
+    [
+      "SUBLOCALITY",
+      105124
+    ],
+    [
+      "ADMIN_AREA4",
+      84956
+    ],
+    [
+      "ADMIN_AREA2",
+      62961
+    ],
+    [
+      "ADMIN_AREA3",
+      54693
+    ],
+    [
+      "POINT_OF_INTEREST",
+      40201
+    ],
+    [
+      "ROUTE",
+      19076
+    ],
+    [
+      "CRITICAL_FACILITY",
+      4807
+    ],
+    [
+      "WATER_BODY",
+      3593
+    ],
+    [
+      "NATURAL_FEATURE",
+      3392
+    ],
+    [
+      "PARK",
+      3251
+    ],
+    [
+      "ADMIN_AREA5",
+      2562
+    ],
+    [
+      "ISLAND",
+      2075
+    ],
+    [
+      "TRANSPORT_INFRASTRUCTURE",
+      1570
+    ],
+    [
+      "WATER_INFRASTRUCTURE",
+      495
+    ],
+    [
+      "TRAIL",
+      243
+    ]
+  ],
+  "geometry_types": [
+    [
+      "POLYGON",
+      741704
+    ],
+    [
+      "MULTIPOLYGON",
+      54176
+    ]
+  ],
+  "duration_days": {
+    "single_day": 254901,
+    "over_7_days": 32659,
+    "max": 30
+  },
+  "area_km2": {
+    "min": 8e-06,
+    "p50": 7.202355,
+    "p90": 335.564427,
+    "max": 4955.206609,
+    "mean": 152.628264
+  },
+  "published_after_end": 90766,
+  "country_match": [
+    [
+      "within",
+      784137
+    ],
+    [
+      "nearest",
+      11726
+    ],
+    [
+      "none",
+      17
+    ]
+  ],
+  "density": {
+    "cells": 22321,
+    "max_events": 15091
+  },
+  "countries": 211,
+  "top_countries": [
+    [
+      "IDN",
+      "Indonesia",
+      130730
+    ],
+    [
+      "IND",
+      "India",
+      93152
+    ],
+    [
+      "USA",
+      "United States of America",
+      53786
+    ],
+    [
+      "ITA",
+      "Italy",
+      35879
+    ],
+    [
+      "BRA",
+      "Brazil",
+      35793
+    ],
+    [
+      "MEX",
+      "Mexico",
+      28280
+    ],
+    [
+      "THA",
+      "Thailand",
+      27300
+    ],
+    [
+      "ESP",
+      "Spain",
+      25464
+    ],
+    [
+      "GBR",
+      "United Kingdom",
+      20483
+    ],
+    [
+      "FRA",
+      "France",
+      19383
+    ],
+    [
+      "TUR",
+      "Turkey",
+      19337
+    ],
+    [
+      "CHN",
+      "China",
+      17924
+    ],
+    [
+      "KOR",
+      "South Korea",
+      14864
+    ],
+    [
+      "RUS",
+      "Russia",
+      14120
+    ],
+    [
+      "MYS",
+      "Malaysia",
+      13475
+    ]
+  ],
+  "name_without_iso3": [
+    [
+      "Kosovo",
+      417
+    ],
+    [
+      "N. Cyprus",
+      115
+    ],
+    [
+      "Cyprus U.N. Buffer Zone",
+      41
+    ],
+    [
+      "Somaliland",
+      16
+    ],
+    [
+      "Dhekelia",
+      8
+    ],
+    [
+      "Akrotiri",
+      4
+    ]
+  ],
+  "tippecanoe": [
+    "-Z0",
+    "-z12",
+    "--drop-densest-as-needed",
+    "--extend-zooms-if-still-dropping",
+    "--order-by=start_year",
+    "--simplification=4",
+    "--no-tile-stats"
+  ],
+  "tippecanoe_density": [
+    "-Z0",
+    "-z7",
+    "--no-feature-limit",
+    "--no-tile-size-limit",
+    "--no-simplification",
+    "--no-tile-stats"
+  ],
+  "tile_columns": [
+    "uuid",
+    "flood_start_date",
+    "flood_end_date",
+    "location_type",
+    "english_location_name",
+    "area_km2",
+    "country_iso3",
+    "start_year",
+    "duration_days"
+  ],
+  "natural_earth": {
+    "version": "v5.1.2",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+    "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255"
+  },
+  "parquet_sha256": "91e702d37c508d7e95fe43b0c8c6ee6c27a4e3255995810dcffc75a75c4117d5"
+}
