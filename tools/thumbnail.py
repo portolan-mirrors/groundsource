@@ -81,6 +81,11 @@ def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_c
             x0, x1 = lo, hi
         else:
             y0, y1 = lo, hi
+    # A frame clamped to the world's width (the margin pushed it past the
+    # antimeridian) is no longer 3:2: trim the height back around its centre.
+    if (x1 - x0) / (y1 - y0) < target:
+        cy, half_h = (y0 + y1) / 2, (x1 - x0) / target / 2
+        y0, y1 = cy - half_h, cy + half_h
     return inv_mx(x0), inv_my(y0), inv_mx(x1), inv_my(y1)
 
 

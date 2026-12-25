@@ -189,9 +189,12 @@ def kept(old_assets: dict, key: str) -> dict:
 
 
 # --- styles ------------------------------------------------------------------
-DENSITY_STEPS = [(2, "#bfd3e6"), (10, "#9ebcda"), (50, "#8c96c6"), (200, "#8856a7"),
-                 (1000, "#810f7c")]
-DENSITY_FIRST = "#edf8fb"
+# The darker six of ColorBrewer's 9-class BuPu: its two palest steps
+# (#edf8fb, #bfd3e6, the 6-class scheme's first two) vanished on the light
+# grey basemap, and most cells hold fewer than ten events.
+DENSITY_STEPS = [(2, "#8c96c6"), (10, "#8c6bb1"), (50, "#88419d"), (200, "#810f7c"),
+                 (1000, "#4d004b")]
+DENSITY_FIRST = "#9ebcda"
 DENSITY_LABELS = "1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more"
 
 

@@ -118,7 +118,7 @@
         "default"
       ],
       "file:size": 2173,
-      "file:checksum": "122030882133841ccfe8684e7c2ef002b22c3d82defdffeccf50ec946cab58f5af04"
+      "file:checksum": "12204e58992e473fe0c7bff8145b10b978897f9fea04692aeacee5a54c167a26e2f3"
     },
     "style-location-type": {
       "href": "./styles/location-type.json",
@@ -129,7 +129,7 @@
         "style"
       ],
       "file:size": 2559,
-      "file:checksum": "12208898110cb2f6e1a1c6eb0501f767079421ee640c5786cfb5fa52c9a00fe7398f"
+      "file:checksum": "122075af33dc816780778810173c69c20a7e498171acf830f370cdbd96d88d207530"
     },
     "style-duration": {
       "href": "./styles/duration.json",
@@ -140,7 +140,7 @@
         "style"
       ],
       "file:size": 1914,
-      "file:checksum": "122074779002214936f44558a272fa4ce195fdaec19b5e236fe8e002df4c16c5c363"
+      "file:checksum": "12209168a27edba22284eedb357cf5db506a448d5be9e74d0120b50969af5085bf83"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -150,8 +150,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 334871,
-      "file:checksum": "1220549ca603d5080b61df3dc2fdde3ce613133d40c7a9f48affc18cbb1e81023ade"
+      "file:size": 346845,
+      "file:checksum": "12201109c204f476555efb0ea904ffbfdefad29e951b3708e1eecdaa898cc49e5f26"
     },
     "source": {
       "href": "https://zenodo.org/api/records/24553440/files/groundsource.parquet/content",
