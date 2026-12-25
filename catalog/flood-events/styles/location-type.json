@@ -1,0 +1,107 @@
+{
+  "version": 8,
+  "name": "Groundsource flood events by kind of place",
+  "metadata": {
+    "portolan:collection": "flood-events",
+    "description": "Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more."
+  },
+  "sources": {
+    "flood-events": {
+      "type": "vector",
+      "url": "pmtiles://../flood-events.pmtiles",
+      "attribution": "Groundsource, Google Research (Mayo, Zlydenko et al.), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "event-density",
+      "type": "fill",
+      "source": "flood-events",
+      "source-layer": "event_density",
+      "maxzoom": 7,
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "events"
+          ],
+          "#edf8fb",
+          2,
+          "#bfd3e6",
+          10,
+          "#9ebcda",
+          50,
+          "#8c96c6",
+          200,
+          "#8856a7",
+          1000,
+          "#810f7c"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "flood-events",
+      "type": "fill",
+      "source": "flood-events",
+      "source-layer": "flood_events",
+      "minzoom": 7,
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "location_type"
+          ],
+          "ADMIN_AREA2",
+          "#5e3c99",
+          "ADMIN_AREA3",
+          "#8073ac",
+          "ADMIN_AREA4",
+          "#b2abd2",
+          "ADMIN_AREA5",
+          "#d8daeb",
+          "LOCALITY",
+          "#e66101",
+          "SUBLOCALITY",
+          "#fdb863",
+          "ISLAND",
+          "#1b9e77",
+          "WATER_BODY",
+          "#1f78b4",
+          "NATURAL_FEATURE",
+          "#66a61e",
+          "ROUTE",
+          "#636363",
+          "TRAIL",
+          "#969696",
+          "POINT_OF_INTEREST",
+          "#f781bf",
+          "PARK",
+          "#a6d854",
+          "WATER_INFRASTRUCTURE",
+          "#a6cee3",
+          "TRANSPORT_INFRASTRUCTURE",
+          "#252525",
+          "CRITICAL_FACILITY",
+          "#e7298a",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "flood-events-outline",
+      "type": "line",
+      "source": "flood-events",
+      "source-layer": "flood_events",
+      "minzoom": 9,
+      "paint": {
+        "line-color": "#4d4d4d",
+        "line-width": 0.4,
+        "line-opacity": 0.6
+      }
+    }
+  ]
+}

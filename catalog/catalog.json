@@ -1,0 +1,92 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "groundsource",
+  "title": "Groundsource: flood events from news (Google Research)",
+  "description": "Mirror of [Groundsource](https://zenodo.org/records/24553440), Google Research's open global dataset of flood events extracted from news articles with Gemini: 795,880 events from 2000 to 2026, each the polygon of a place news reports said was flooded, with start and end dates. One collection, as Hilbert-sorted GeoParquet with PMTiles and three derived country columns. CC BY 4.0. Start with the [agent guide](AGENTS.md).",
+  "license": "CC-BY-4.0",
+  "updated": "2026-12-25T08:38:28Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "Groundsource: flood events from news (Google Research)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/groundsource/catalog.json",
+      "type": "application/json",
+      "title": "Groundsource: flood events from news (Google Research)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Flood waves under a news page (catalog icon, not a publisher logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/24553440",
+      "type": "text/html",
+      "title": "Zenodo record 24553440 (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.24553440",
+      "type": "text/html",
+      "title": "Dataset DOI 10.5281/zenodo.24553440"
+    },
+    {
+      "rel": "child",
+      "href": "./flood-events/collection.json",
+      "type": "application/json",
+      "title": "Groundsource flood events"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/groundsource/catalog.json",
+      "type": "text/html",
+      "title": "Groundsource: flood events from news (Google Research) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/groundsource",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/groundsource/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/groundsource",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ]
+}

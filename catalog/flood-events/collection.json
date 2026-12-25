@@ -1,0 +1,332 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "flood-events",
+  "title": "Groundsource flood events",
+  "description": "Groundsource version 2, Google Research's global record of **795,880 flood events** from 2000 to 2026, extracted from news articles with Gemini and mapped to the boundary of each place the news named ([Zenodo record](https://zenodo.org/records/24553440), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). One row is one place flooded over a run of days, so one storm gives many rows. The parquet is Google's file with every value unchanged, plus a bbox column, Hilbert order and three country columns this mirror derived from Natural Earth; PMTiles draw it in the data browser. Coverage follows digital news: it grows sharply after 2010 and is thin where news is sparse or in unsupported languages. Read the [agent guide](AGENTS.md) before you count events.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "floods",
+    "flood events",
+    "flash floods",
+    "disasters",
+    "natural hazards",
+    "news",
+    "media-derived data",
+    "large language models",
+    "Gemini",
+    "global",
+    "Groundsource",
+    "Google Research"
+  ],
+  "providers": [
+    {
+      "name": "Google Research (Groundsource team: Mayo, Zlydenko et al.)",
+      "description": "Extracts the flood events from news articles with Gemini, maps them to Google Maps polygons, and publishes the dataset on Zenodo under CC BY 4.0.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://research.google/blog/introducing-groundsource-turning-news-reports-into-data-with-gemini/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Copies the Zenodo parquet unchanged, adds a bbox column, Hilbert order and three country columns derived from Natural Earth, builds the PMTiles, styles, thumbnail and documentation, and hosts the mirror on Source Cooperative.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/groundsource",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Groundsource, Google Research (Mayo, Zlydenko et al.), CC BY 4.0",
+  "sci:doi": "10.5281/zenodo.24553440",
+  "sci:citation": "Mayo, Zlydenko et al. (2026). Groundsource: A Dataset of Flood Events from News [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24553440",
+  "sci:publications": [
+    {
+      "doi": "10.31223/X5RR2K",
+      "citation": "Mayo, R., Zlydenko, O., et al. (2026). Groundsource: A Dataset of Flood Events from News. EarthArXiv preprint (unreviewed), version 1."
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.97674,
+          -54.939997,
+          179.998328,
+          73.164447
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2000-01-30T00:00:00Z",
+          "2026-08-01T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T08:38:28Z",
+  "groundsource:zenodo_record": "24553440",
+  "groundsource:zenodo_published": "2026-11-26",
+  "assets": {
+    "data": {
+      "href": "./flood-events.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Groundsource flood events, GeoParquet (Google's columns unchanged, plus bbox and country)",
+      "description": "Every row and value of the Zenodo file, Hilbert-sorted, as GeoParquet 1.1 with a bbox covering column, ZSTD and 49,152-row groups, plus `country_iso3`, `country_name` and `country_match` derived by this mirror.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 191649512,
+      "file:checksum": "122091e702d37c508d7e95fe43b0c8c6ee6c27a4e3255995810dcffc75a75c4117d5",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 795880
+    },
+    "pmtiles": {
+      "href": "./flood-events.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Groundsource flood events, PMTiles (layers: flood_events, event_density)",
+      "description": "Vector tiles, zoom 0 to 12, for the styles below. Layer `flood_events` carries `uuid`, `flood_start_date`, `flood_end_date`, `location_type`, `english_location_name`, `area_km2`, `country_iso3`, `start_year`, `duration_days`; `start_year` and `duration_days` exist only in the tiles. At low zooms the densest small polygons are dropped from crowded tiles; every event is in the zoom 12 tiles and in the GeoParquet. Layer `event_density`, zoom 0 to 7, is a complete overview: 22,321 cells of 0.5° with `events`, the number of events whose point on surface falls in the cell (up to 15,091).",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 791083162,
+      "file:checksum": "1220c91551a8c7ce7024ba02b33af5ea7ecacaa4d5cd1cb63fcabfca56ba0f2dbb10",
+      "pmtiles:layers": [
+        "flood_events",
+        "event_density"
+      ]
+    },
+    "style-by-year": {
+      "href": "./styles/by-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Flood events by start year",
+      "description": "Year the flood started (`start_year`, from `flood_start_date`), from pale for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen into the past because older years hold few events: 2000 to 2009, 2010 to 2014, 2015 to 2017, 2018 to 2019, 2020 to 2021, 2022 to 2023, 2024, 2025, 2026. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2339,
+      "file:checksum": "1220ec7a183613bd4b99001ffe6f55930038fb613e4db0d8b466cc86458e699061cc"
+    },
+    "style-location-type": {
+      "href": "./styles/location-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Flood events by kind of place",
+      "description": "Kind of place the news named (`location_type`): purples for administrative areas, oranges for localities, greens and blues for natural features and water, greys for routes and transport, pinks for facilities and points of interest. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2725,
+      "file:checksum": "1220c164df685236b91c2156615336492ea7eb11b6a585173f0f106e0fbae25df520"
+    },
+    "style-duration": {
+      "href": "./styles/duration.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Flood events by reported duration",
+      "description": "Reported duration in days (`duration_days` = `flood_end_date` - `flood_start_date` + 1): 1 day, 2 days, 3 to 4, 5 to 7, 8 to 14, 15 or more. Darker is longer. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2080,
+      "file:checksum": "12209046b3c73a2fe084afad79ab2f87e857f37ab2e8f3be6dc0432a340d934c22e1"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Groundsource flood events: default style over a light basemap",
+      "description": "Rendered by tools/thumbnail.py from the published PMTiles and the default style, over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY 4.0).",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 334871,
+      "file:checksum": "1220549ca603d5080b61df3dc2fdde3ce613133d40c7a9f48affc18cbb1e81023ade"
+    },
+    "source": {
+      "href": "https://zenodo.org/api/records/24553440/files/groundsource.parquet/content",
+      "type": "application/vnd.apache.parquet",
+      "title": "groundsource.parquet on Zenodo, record 24553440 (original file)",
+      "description": "The file this collection was built from, at Zenodo. The checksum is Zenodo's own md5.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 438367476,
+      "file:checksum": "d50110abd508a8a061b2947a8754c1bde613f4"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Groundsource: flood events from news (Google Research)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Groundsource: flood events from news (Google Research)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/groundsource/flood-events/collection.json",
+      "type": "application/json",
+      "title": "Groundsource flood events"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/24553440",
+      "type": "text/html",
+      "title": "Zenodo record 24553440 (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.24553440",
+      "type": "text/html",
+      "title": "Dataset DOI 10.5281/zenodo.24553440"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.31223/X5RR2K",
+      "type": "text/html",
+      "title": "Groundsource: A Dataset of Flood Events from News (EarthArXiv preprint, version 1)"
+    },
+    {
+      "rel": "related",
+      "href": "https://research.google/blog/introducing-groundsource-turning-news-reports-into-data-with-gemini/",
+      "type": "text/html",
+      "title": "Google Research blog: Introducing Groundsource"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./flood-events.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Groundsource flood events, PMTiles (layers: flood_events, event_density)",
+      "pmtiles:layers": [
+        "flood_events",
+        "event_density"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/groundsource/flood-events/collection.json",
+      "type": "text/html",
+      "title": "Groundsource flood events in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/groundsource",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/groundsource/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/groundsource",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "uuid",
+      "type": "string",
+      "description": "Zenodo: \"Unique identifier for each event record.\" A UUID string; unique in this version (the build checks it). Not documented as stable across versions."
+    },
+    {
+      "name": "flood_start_date",
+      "type": "string",
+      "description": "Zenodo: \"Start date of the detected flood event (YYYY-MM-DD).\" Stored as text, as upstream; cast with `flood_start_date::DATE`. Range in this version: 2000-01-30 to 2026-08-01."
+    },
+    {
+      "name": "flood_end_date",
+      "type": "string",
+      "description": "Zenodo: \"End date of the detected flood event (YYYY-MM-DD); identical to flood_start_date for single-day events.\" Text. 254,901 events are single-day; the longest spans 30 days (inclusive)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Zenodo: \"Spatial boundary of the reported location (simplified administrative or feature polygon, buffered polyline, or 0.001°-buffered point).\" WKB Polygon or MultiPolygon in OGC:CRS84 (WGS 84 longitude, latitude), as upstream. It is the boundary of the place the news named, not a mapped flood extent."
+    },
+    {
+      "name": "area_km2",
+      "type": "float64",
+      "description": "Zenodo: \"Geodesic area of the reported location geometry on the WGS 84 ellipsoid in square kilometers.\" Median 7.20 km², maximum 4,955 km²."
+    },
+    {
+      "name": "english_location_name",
+      "type": "string",
+      "description": "Zenodo: \"English or Latin-script name of the mapped geographic entity.\" Not unique: the same place recurs in many events."
+    },
+    {
+      "name": "location_type",
+      "type": "string",
+      "description": "Zenodo: \"Geographic feature category of the mapped entity\", one of 16 values (ADMIN_AREA2 to ADMIN_AREA5, LOCALITY, SUBLOCALITY, ISLAND, WATER_BODY, NATURAL_FEATURE, ROUTE, TRAIL, POINT_OF_INTEREST, PARK, WATER_INFRASTRUCTURE, TRANSPORT_INFRASTRUCTURE, CRITICAL_FACILITY). Zenodo lists the values but does not define them, and gives no level numbering (no ADMIN_AREA1 occurs). Counts are in the README."
+    },
+    {
+      "name": "earliest_publish_date",
+      "type": "string",
+      "description": "Zenodo: \"Earliest localized publication date (YYYY-MM-DD) among the corroborating news articles.\" Text. Never before `flood_start_date`; after `flood_end_date` for 90,766 events."
+    },
+    {
+      "name": "latest_publish_date",
+      "type": "string",
+      "description": "Zenodo: \"Latest localized publication date (YYYY-MM-DD) among the corroborating news articles.\" Text."
+    },
+    {
+      "name": "country_iso3",
+      "type": "string",
+      "description": "Added by this mirror, not by Google. ISO 3166-1 alpha-3 code of the Natural Earth 1:10m Admin 0 v5.1.2 country (`ISO_A3_EH`) that contains the geometry's `ST_PointOnSurface`, or the nearest one within 0.5° when none contains it. NULL where Natural Earth has no ISO code (Kosovo, Somaliland, N. Cyprus and other disputed or special areas: `country_name` is still set) or no country is near. De facto boundaries, not a legal statement."
+    },
+    {
+      "name": "country_name",
+      "type": "string",
+      "description": "Added by this mirror. Natural Earth `NAME` of the same country."
+    },
+    {
+      "name": "country_match",
+      "type": "string",
+      "description": "Added by this mirror. How the country was assigned: `within` (the point is inside the country polygon), `nearest` (the closest country within 0.5°), or NULL (none). Counts: `within` 784,137, `nearest` 11,726, `none` 17."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Added by this mirror. The geometry's bounding box (xmin, ymin, xmax, ymax), the GeoParquet 1.1 covering column, for fast spatial filters."
+    }
+  ],
+  "table:row_count": 795880
+}

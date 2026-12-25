@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Groundsource flood events by start year",
+  "metadata": {
+    "portolan:collection": "flood-events",
+    "description": "Year the flood started (`start_year`, from `flood_start_date`), from pale for 2000 to 2009 to dark for 2026. Newer events draw on top. The bins widen into the past because older years hold few events: 2000 to 2009, 2010 to 2014, 2015 to 2017, 2018 to 2019, 2020 to 2021, 2022 to 2023, 2024, 2025, 2026. Below zoom 7 every style shows the overview instead: events per 0.5° cell (`event_density` layer, by each geometry's point on surface), in purples: 1, 2 to 9, 10 to 49, 50 to 199, 200 to 999, 1,000 or more."
+  },
+  "sources": {
+    "flood-events": {
+      "type": "vector",
+      "url": "pmtiles://../flood-events.pmtiles",
+      "attribution": "Groundsource, Google Research (Mayo, Zlydenko et al.), CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "event-density",
+      "type": "fill",
+      "source": "flood-events",
+      "source-layer": "event_density",
+      "maxzoom": 7,
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "events"
+          ],
+          "#edf8fb",
+          2,
+          "#bfd3e6",
+          10,
+          "#9ebcda",
+          50,
+          "#8c96c6",
+          200,
+          "#8856a7",
+          1000,
+          "#810f7c"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "flood-events",
+      "type": "fill",
+      "source": "flood-events",
+      "source-layer": "flood_events",
+      "minzoom": 7,
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "start_year"
+          ],
+          "#feede1",
+          2010,
+          "#fde0c5",
+          2015,
+          "#facba6",
+          2018,
+          "#f8b58b",
+          2020,
+          "#f59e72",
+          2022,
+          "#f2855d",
+          2024,
+          "#ef6a4c",
+          2025,
+          "#de4d47",
+          2026,
+          "#b13f64"
+        ],
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "flood-events-outline",
+      "type": "line",
+      "source": "flood-events",
+      "source-layer": "flood_events",
+      "minzoom": 9,
+      "paint": {
+        "line-color": "#4d4d4d",
+        "line-width": 0.4,
+        "line-opacity": 0.6
+      }
+    }
+  ]
+}
